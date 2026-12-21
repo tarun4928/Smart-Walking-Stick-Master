@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081323"><title>Smart Walking Stick | Unified Assist</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script defer src="{{ url_for('static', filename='app.js') }}"></script>
+<script defer src="{{ url_for('static', filename='vision.js') }}"></script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">✦</div><div><b>SMART WALKING</b><small>STICK · ASSIST</small></div></div>
+  <div class="side-label">MAIN MENU</div>
+  <nav class="side-nav">
+    <button class="active" data-tab="dashboard"><span>⌂</span> Overview</button>
+    <button data-tab="camera"><span>◉</span> AI Camera</button>
+    <button data-tab="objects"><span>▦</span> Object Recognition</button>
+    <button data-tab="reader"><span>Ｔ</span> Text Reader</button>
+    <button data-tab="scene"><span>✧</span> Scene Description</button>
+    <div class="side-label hardware-label">HARDWARE</div>
+    <button data-tab="obstacles"><span>⌁</span> Obstacle Monitor</button>
+    <button data-tab="scan"><span>◎</span> Directional Scan</button>
+    <button data-tab="sensors"><span>◫</span> Sensor Data</button>
+    <button data-tab="history"><span>◷</span> Alert History</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="live-dot"></div><div><b>Prototype system</b><small>AI + hardware workspace</small></div></div>
+</aside>
+<main class="main-area">
+<header class="topbar"><div><div class="eyebrow">SMART WALKING STICK / ASSISTIVE TECHNOLOGY</div><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><span class="status-pill"><i></i> Unified workspace</span><button id="connect" class="connect-btn">↗ Connect Arduino</button><button id="disconnect" class="disconnect-btn" disabled>Disconnect</button></div></header>
+<div class="content">
+<section id="dashboard" class="tab show">
+  <div class="welcome"><div><div class="eyebrow">YOUR ASSISTIVE COMPANION</div><h2>One workspace. <em>Every capability.</em></h2><p>AI-powered visual assistance and real-time walking-stick hardware monitoring, together in one streamlined dashboard.</p></div><div class="welcome-art"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orb">✦</div><span class="art-caption">VISION · AWARENESS · SAFETY</span></div></div>
+  <div class="section-head"><div><h3>System overview</h3><p>Live status of your connected assistance features</p></div><span id="conn" class="mini-status">● Arduino not connected</span></div>
+  <div class="overview-grid">
+    <button class="feature-tile tile-ai" data-open="camera"><div class="tile-icon">◉</div><div><small>AI VISION</small><h3>Camera assistant</h3><p>Open camera, capture an image and start AI analysis.</p></div><span class="tile-arrow">↗</span></button>
+    <button class="feature-tile tile-object" data-open="objects"><div class="tile-icon">▦</div><div><small>GEMINI AI</small><h3>Object recognition</h3><p>Identify visible objects and their approximate positions.</p></div><span class="tile-arrow">↗</span></button>
+    <button class="feature-tile tile-text" data-open="reader"><div class="tile-icon">Ｔ</div><div><small>ACCESSIBILITY</small><h3>Text reader</h3><p>Read signs, labels, notices and printed text aloud.</p></div><span class="tile-arrow">↗</span></button>
+    <button class="feature-tile tile-hardware" data-open="obstacles"><div class="tile-icon">⌁</div><div><small>HARDWARE</small><h3>Obstacle monitor</h3><p>View ultrasonic distances and smoke/gas warnings.</p></div><span class="tile-arrow">↗</span></button>
+  </div>
+  <div class="overview-bottom">
+    <article class="panel"><div class="panel-heading"><div><h3>Hardware connection</h3><p>Arduino USB serial · 9600 baud</p></div><span class="panel-symbol">⌘</span></div><div class="connection-row"><div><b id="system">WAITING</b><small id="systemInfo">Connect Arduino to receive live data.</small></div><span id="serial" class="connection-state">Disconnected</span></div><button class="wide-btn" data-open="obstacles">View hardware monitoring <span>→</span></button></article>
+    <article class="panel"><div class="panel-heading"><div><h3>Quick sensor snapshot</h3><p>Updates when Arduino data arrives</p></div><span class="panel-symbol">◫</span></div><div class="snapshot"><div><small>FRONT</small><b id="front">—</b></div><div><small>ANGLED</small><b id="angled">—</b></div><div><small>MQ-2</small><b id="mq">—</b></div></div><button class="wide-btn" data-open="sensors">Explore sensor data <span>→</span></button></article>
+  </div>
+  <div class="safety-note"><b>Prototype safety note</b><span>This is an experimental student prototype, not a certified mobility aid or life-safety device. AI and sensors can miss hazards. Continue using a conventional white cane and established safe-navigation practices.</span></div>
+</section>
+
+<section id="camera" class="tab">
+ <div class="page-intro"><div class="eyebrow">AI VISION / CAMERA INPUT</div><h2>Camera assistant</h2><p>Capture what is around you, then use the AI tools in the sidebar to understand the image.</p></div>
+ <div class="camera-layout"><article class="panel camera-panel"><div class="panel-heading"><div><h3>Live camera</h3><p id="cameraStatus">Camera not started</p></div><span class="camera-live">● CAMERA</span></div><div class="preview"><video id="video" autoplay playsinline muted></video><div id="placeholder"><b>◉</b><strong>Camera preview</strong><small>Start the camera to begin</small></div></div><div class="button-row"><button id="startCamera" class="primary-btn">Start camera</button><button id="switchCamera" disabled>Switch camera</button><button id="capture" disabled>Capture image</button></div><p class="helper">Camera access requires HTTPS or localhost. Allow camera permission when prompted.</p><img id="captured" alt="Captured preview" hidden></article>
+ <article class="panel"><div class="panel-heading"><div><h3>How it works</h3><p>Three simple steps</p></div></div><div class="steps"><div><b>01</b><span><strong>Start camera</strong><small>Allow camera access in your browser.</small></span></div><div><b>02</b><span><strong>Capture an image</strong><small>Point the camera towards the scene or text.</small></span></div><div><b>03</b><span><strong>Choose an AI tool</strong><small>Use the AI features from the left menu.</small></span></div></div><div class="privacy-note">Images are sent to Google's Gemini service only when you select an AI analysis feature. Avoid capturing private information.</div></article></div>
+</section>
+<section id="objects" class="tab ai-tool">
+ <div class="page-intro"><div class="eyebrow">GEMINI AI / VISUAL UNDERSTANDING</div><h2>Object recognition</h2><p>Identify visible objects and their approximate image positions.</p></div>
+ <article class="panel tool-panel"><div class="tool-icon blue-icon">▦</div><h3>AI object recognition</h3><p>Capture an image in the Camera Assistant first, then analyse it here.</p><button id="objectsBtn" class="primary-btn" disabled>Analyse objects</button><div id="objectResult" class="result-box">Capture an image to begin.</div><div class="button-row"><button id="speakObject" disabled>▶ Speak result</button><button id="stopObject" disabled>■ Stop speech</button></div></article>
+</section>
+<section id="reader" class="tab ai-tool">
+ <div class="page-intro"><div class="eyebrow">GEMINI AI / OCR</div><h2>Text reader</h2><p>Read visible text from signs, labels, boards and notices.</p></div>
+ <article class="panel tool-panel"><div class="tool-icon green-icon">Ｔ</div><h3>AI text recognition</h3><p>Capture a clear image of the text in the Camera Assistant first.</p><button id="textBtn" class="primary-btn green-btn" disabled>Read captured text</button><div id="textResult" class="result-box">Capture an image to begin.</div><div class="button-row"><button id="speakText" disabled>▶ Speak result</button><button id="stopText" disabled>■ Stop speech</button></div></article>
+</section>
+<section id="scene" class="tab ai-tool">
+ <div class="page-intro"><div class="eyebrow">GEMINI AI / SCENE AWARENESS</div><h2>Scene description</h2><p>Get a concise description of the visible surroundings.</p></div>
+ <article class="panel tool-panel"><div class="tool-icon purple-icon">✧</div><h3>Describe surroundings</h3><p>Capture an image in the Camera Assistant first, then request a scene description.</p><button id="describeBtn" class="primary-btn purple-btn" disabled>Describe surroundings</button><div id="sceneResult" class="result-box">Capture an image to begin.</div><div class="button-row"><button id="speakScene" disabled>▶ Speak result</button><button id="stopScene" disabled>■ Stop speech</button></div></article>
+</section>
+
+<section id="obstacles" class="tab">
+ <div class="page-intro"><div class="eyebrow">HARDWARE / LIVE MONITORING</div><h2>Obstacle monitor</h2><p>Monitor both ultrasonic sensors and the MQ-2 environmental reading.</p></div>
+ <div class="stat-grid"><article class="stat-card"><small>SYSTEM STATUS</small><h2 id="sys2">WAITING</h2><p id="sysInfo2">Connect Arduino to receive live data.</p></article><article class="stat-card"><small>USB SERIAL</small><h2 id="ser2">Disconnected</h2><p>9600 baud · USB cable</p></article><article class="stat-card"><small>SERVO SCANNING</small><h2 id="servo">Not installed</h2><p id="servoInfo">Directional scan awaits servo installation.</p></article></div>
+ <div class="hardware-grid"><article class="panel"><div class="panel-heading"><div><h3>Closest measured obstacle</h3><p>Nearest valid ultrasonic reading</p></div><span class="panel-symbol">⌁</span></div><div class="distance" id="closest">—</div><b id="direction">Waiting for data</b><p id="advice" class="muted-copy">Connect Arduino to receive readings.</p></article><article class="panel"><div class="panel-heading"><div><h3>Smoke / gas monitoring</h3><p>MQ-2 analogue sensor</p></div><span class="panel-symbol">◉</span></div><div class="distance" id="gas">—</div><div class="meter"><span id="meter"></span></div><b id="gasState">Unknown</b><p class="muted-copy">Trigger ≥275; reset below 180. Relative reading, not calibrated ppm.</p></article></div>
+ <article class="panel"><div class="panel-heading"><div><h3>Live sensor readings</h3><p>Real-time measurements from Arduino</p></div></div><div class="sensor-grid"><div><small>FRONT ULTRASONIC</small><strong id="front2">—</strong><span>Fixed direction</span></div><div><small>ANGLED ULTRASONIC</small><strong id="angled2">—</strong><span>Second sensor</span></div><div><small>MQ-2 ANALOGUE</small><strong id="mq2">—</strong><span>Gas / smoke</span></div></div></article>
+ <article class="panel"><div class="panel-heading"><div><h3>Voice guidance</h3><p>Speak the latest hardware status</p></div></div><div class="button-row"><button id="speak" class="primary-btn">Speak current status</button><button id="stop">Stop voice</button><label class="toggle"><input type="checkbox" id="autovoice" checked> Automatic critical alerts</label></div></article>
+ <p id="notice" class="helper">Use desktop Chrome or Edge. Connect Arduino by USB and close Arduino Serial Monitor before connecting here.</p>
+</section>
+<section id="scan" class="tab">
+ <div class="page-intro"><div class="eyebrow">HARDWARE / DIRECTIONAL AWARENESS</div><h2>Directional scan</h2><p>The second ultrasonic sensor can scan left, centre and right after the SG90 servo is installed.</p></div>
+ <div class="scan-layout"><article class="panel radar-panel"><div class="panel-heading"><div><h3>Obstacle scan</h3><p>Servo-mounted sensor · sequential scan</p></div><span class="panel-symbol">◎</span></div><div class="radar"><div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div><div class="radar-sweep"></div><div class="radar-centre">STICK</div><div class="radar-reading left"><b id="left">—</b><small>LEFT</small></div><div class="radar-reading mid"><b id="center">—</b><small>CENTRE</small></div><div class="radar-reading right"><b id="right">—</b><small>RIGHT</small></div></div><p id="scanState" class="muted-copy">Directional scan unavailable — servo not installed.</p></article><article class="panel"><h3>Scan positions</h3><div class="scan-position"><span>LEFT · 30°</span><b id="sl">—</b><small id="sls">Servo not installed</small></div><div class="scan-position"><span>CENTRE · 90°</span><b id="sc">—</b><small id="scs">Servo not installed</small></div><div class="scan-position"><span>RIGHT · 150°</span><b id="sr">—</b><small id="srs">Servo not installed</small></div><div class="privacy-note">The servo scans one direction at a time. Unavailable directions are never guessed. The fixed front sensor remains independently monitored.</div></article></div>
+</section>
+<section id="sensors" class="tab">
+ <div class="page-intro"><div class="eyebrow">HARDWARE / SENSOR TELEMETRY</div><h2>Sensor data</h2><p>Current sensor measurements and availability.</p></div>
+ <article class="panel"><div class="panel-heading"><div><h3>Sensor readings</h3><p>Updates when valid serial data is received</p></div><span class="panel-symbol">◫</span></div><div class="table-wrap"><table><thead><tr><th>Sensor</th><th>Reading</th><th>Status</th></tr></thead><tbody id="rows"><tr><td colspan="3">Waiting for Arduino data…</td></tr></tbody></table></div></article>
+</section>
+<section id="history" class="tab">
+ <div class="page-intro"><div class="eyebrow">HARDWARE / EVENT LOG</div><h2>Alert history</h2><p>Recent connection events and detected warning conditions.</p></div>
+ <article class="panel"><div class="panel-heading"><div><h3>Session events</h3><p>Events from this browser session</p></div><button class="quiet-btn" id="clear">Clear history</button></div><div id="recent" class="event-list">No events yet.</div></article>
+</section>
+<footer>Smart Walking Stick · Unified student prototype · Not a certified mobility or life-safety device.</footer>
+</div></main></div>
+</body></html>
