@@ -96,7 +96,7 @@ void loop(){
   Serial.print(",\"mq2\":");Serial.print(gas);
   Serial.print(",\"smoke\":");Serial.print(smokeDetected?"true":"false");
   Serial.print(",\"warning\":");Serial.print(warning?"true":"false");
+  Serial.print("}");
   Serial.println();
   delay(100);
 }
-

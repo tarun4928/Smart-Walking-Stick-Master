@@ -298,10 +298,20 @@ async function connect() {
       for (const line of lines) {
         if (!line.trim()) continue;
 
+        let data;
+
         try {
-          update(JSON.parse(line));
+          data = JSON.parse(line);
         } catch (e) {
-          event("Invalid serial JSON line; check sketch baud and output.", true);
+          event("JSON parsing failed: " + e.message, true);
+          continue;
+        }
+
+        try {
+          update(data);
+        } catch (e) {
+          event("Dashboard update failed: " + e.message, true);
+          console.error("Dashboard update error:", e, data);
         }
       }
     }
